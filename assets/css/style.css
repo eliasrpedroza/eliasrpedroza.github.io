@@ -380,3 +380,7 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 /* Split with a narrower media column (text gets the room) */
 .split--narrow-media { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
 @media (max-width: 760px) { .split--narrow-media { grid-template-columns: 1fr; } }
+.split--narrow-media-left { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+@media (max-width: 760px) { .split--narrow-media-left { grid-template-columns: 1fr; } }
+/* Charts placed as demo media: show the whole figure on white, never cropped */
+.demo-media--plot { object-fit: contain; background: #fff; }

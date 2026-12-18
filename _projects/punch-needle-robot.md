@@ -12,7 +12,7 @@ timeline: Nov – Dec 2026
 team: ["Oliver Sterling-Angus", "Shengyang (Simon) Wang", "Phillip Crumm"]
 team_note: "Oliver: stitching + height probing · Simon: calibration + AprilTag tracking · Phillip: drawing vision + fabric tensioner"
 tags: [ROS 2, MoveIt, OpenCV, Python, UR7e]
-# repo: https://github.com/eliasrpedroza/punch-needle-embroidery   # uncomment once the public fork exists
+# repo: https://github.com/eliasrpedroza/punch-needle-embroidery   # uncomment once the public repo exists
 results:
   - "**Four ways to make a pattern:** a shape, a picture, a mouse sketch, or a Sharpie line traced by a camera, all turned into the same list of stitches"
   - "**Finds the fabric on its own:** AprilTags locate the hoop, and the force-torque sensor stops the needle the moment it touches the fabric"
@@ -143,6 +143,14 @@ As System Integrator, I also brought Phillip's vision branch into the main syste
 
 ## Punch Needling Tips from a Non-Crafty Engineer
 
+<div class="split split--narrow-media-left" markdown="1">
+<div>
+<figure>
+<a href="/assets/img/projects/stitch/northwestern-n.jpg"><img class="demo-media" style="aspect-ratio: 800 / 1000" src="/assets/img/projects/stitch/northwestern-n.jpg" alt="A pink Northwestern N stitched by the robot in a wooden embroidery hoop, with fill rows packed close together"></a>
+<figcaption>The built-in Northwestern N, with fill rows 1.5 mm apart</figcaption>
+</figure>
+</div>
+<div markdown="1">
 I'm not very crafty or artsy (I wish I were), so I learned punch needling right alongside the robot. If you want to try it yourself, here's what I picked up.
 
 - **Pull the fabric drum-tight.** Tight fabric lets the needle pierce cleanly, and friction from the weave is the only thing holding each loop in place. That's what Phillip's tensioner is for
@@ -150,3 +158,7 @@ I'm not very crafty or artsy (I wish I were), so I learned punch needling right 
 - **Keep stitches evenly spaced.** Even spacing keeps the tension between stitches even, so the robot resamples every pattern to a fixed stitch length
 - **Leave the loose thread loose.** The stitches behind you are only held by friction, so a tug on the thread can pull them right back out. That's also why the robot never makes long jumps between stitches
 - **Point the open side of the needle toward your next stitch.** It's why every stitch in the pattern carries a heading, and why the robot turns the needle before each slide
+- **Thicker yarn holds better, and tighter spacing looks fuller.** Thicker yarn grips the weave with more friction, so its loops stay put. Stitches packed closer together make a fuller, plusher shape, like the built-in Northwestern N (left), whose fill rows are 1.5 mm apart. Our filled picture and sketch used 3 mm, and I wish we'd had time to tighten them. It's one number to change: `stitch_length` in `config/stitching.yaml` sets the spacing along a line, and `FILL_SPACING` in `gui.py` sets the spacing between fill rows (it follows the stitch length by default)
+
+</div>
+</div>
