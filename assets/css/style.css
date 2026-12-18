@@ -357,3 +357,26 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 /* Document buttons (paper, slides…) under the facts row */
 .doc-links { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 24px; }
 .credit { color: var(--muted); font-size: 13px; }
+
+/* ───────────────── Compact top (opt-in per page with compact_top: true) ───────────────── */
+/* Facts in one row and Results in two columns, so the media starts sooner */
+@media (min-width: 761px) {
+  .project--compact .facts { grid-template-columns: 1.5fr .7fr 1.5fr 1fr; gap: 12px 24px; padding: 14px 0; margin-bottom: 20px; }
+  .project--compact .facts dt { margin-bottom: 6px; }
+  .project--compact .facts dd { font-size: 14px; line-height: 1.45; }
+  .project--compact .fact-note { font-size: 12.5px; }
+  .project--compact .results { padding: 14px 20px; margin-bottom: 28px; }
+  .project--compact .results ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 32px; }
+  .project--compact .results li { margin: 0; font-size: 14.5px; line-height: 1.5; }
+}
+.project--compact .prose h2 { margin-top: 36px; }
+.project--compact .prose > :first-child, .project--compact .prose > .split:first-child h2 { margin-top: 0; }
+
+/* Three cards side by side (stacks on phones) */
+.demo-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.demo-grid--3 .demo-text p { font-size: 14.5px; }
+@media (max-width: 960px) { .demo-grid--3 { grid-template-columns: 1fr; } }
+
+/* Split with a narrower media column (text gets the room) */
+.split--narrow-media { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .split--narrow-media { grid-template-columns: 1fr; } }

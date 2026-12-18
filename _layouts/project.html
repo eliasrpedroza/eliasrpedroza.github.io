@@ -2,7 +2,7 @@
 layout: default
 ---
 {% assign side_layout = false %}{% if page.hero_side %}{% if page.hero_video or page.hero_slides %}{% assign side_layout = true %}{% endif %}{% endif %}
-<article class="project{% if page.wide %} project--wide{% endif %}">
+<article class="project{% if page.wide %} project--wide{% endif %}{% if page.compact_top %} project--compact{% endif %}">
   <div class="wrap wrap--text">
     <a class="back" href="{{ '/' | relative_url }}#projects">← All projects</a>
     <p class="eyebrow">{{ page.context }}</p>
