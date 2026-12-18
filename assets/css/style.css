@@ -281,7 +281,7 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; text-align
   .intro-photo { width: 64px; height: 64px; }
   .intro-name { font-size: 24px; }
   .intro-line { font-size: 15px; }
-  .grid { grid-template-columns: 1fr; gap: 16px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .card-stack { contain: none; }
   .card--row { flex: none; min-height: 110px; }
   .card--row .card-media { width: 40%; }
@@ -426,6 +426,8 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 /* ---------- Greeting in Comico (Fontshare, ITF Free Font License, loaded in default.html) ---------- */
 .intro-name { font-family: "Comico", var(--sans); font-weight: 400; letter-spacing: .01em; font-size: 48px; line-height: 1.05; margin-bottom: 6px; }
 @media (max-width: 640px) { .intro-name { font-size: 36px; } }
+.brand { font-family: "Comico", var(--sans); font-weight: 400; font-size: 21px; letter-spacing: .02em; }
+@media (max-width: 640px) { .brand { font-size: 16px; letter-spacing: 0; } }
 
 /* ---------- Crayon doodle beside the greeting (hidden on phones) ---------- */
 :root { --d-ink: #3f5fd0; --d-fill: #9cc3f2; }
@@ -433,17 +435,8 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 .intro .doodle { margin-left: auto; height: 140px; width: auto; flex: none; margin-top: -16px; margin-bottom: -12px; }
 @media (max-width: 640px) { .intro .doodle { display: none; } }
 
-/* ---------- Faint cutting-mat grid: fine lines every 24px, a stronger line every 5 squares ---------- */
-:root { --grid-minor: rgba(60, 78, 90, .055); --grid-major: rgba(60, 78, 90, .1); }
-:root[data-theme="dark"] { --grid-minor: rgba(210, 222, 232, .04); --grid-major: rgba(210, 222, 232, .075); }
-body {
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  background-position: -1px -1px;
-  background-attachment: fixed;
-}
+/* ---------- Faint dot grid, like engineering notebook paper ---------- */
+:root { --grid-dot: rgba(70, 78, 88, .2); }
+:root[data-theme="dark"] { --grid-dot: rgba(220, 225, 235, .11); }
+body { background-image: radial-gradient(circle, var(--grid-dot) 1.1px, transparent 1.5px); background-size: 24px 24px; background-attachment: fixed; }
 @media print { body { background-image: none; } }

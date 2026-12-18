@@ -175,7 +175,7 @@ Add entries under `photos:` in `_data/about.yml`. A clip works too: add a `video
 ---
 
 ### The "Now" line on the home page
-Edit the sentences inside the two `<p class="now-note">` lines in `index.html` (they sit above the project cards): **Now** for this quarter, **Next** for the coming one. Change the word inside `<span class="now-label">` to relabel a line, and delete a whole line to remove it. When the quarter turns over, move the Next classes up into Now and write a new Next line.
+Edit the two `<p class="now-note">` lines in `index.html` (they sit above the project cards). Each is labeled by quarter: the top line is the current or upcoming quarter (e.g. **W27**), the line below is the one just finished (e.g. **F26**). Change the text inside `<span class="now-label">` (and its `title`, which shows the full name on hover) to relabel a line, and delete a whole line to remove it. When a quarter ends, move the top line down, drop the old bottom line, and write a new top line.
 
 ## Adding a new project
 1. Create a folder for its media: `assets/img/projects/<name>/`, and upload the photos there.
