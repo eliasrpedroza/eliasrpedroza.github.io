@@ -160,37 +160,5 @@
     });
   })();
   </script>
-  <div class="cursor" aria-hidden="true"><div class="cursor-ring"><i></i><i></i><i></i><i></i></div></div>
-  <script>
-  // Trailing ring cursor (mouse/trackpad only). Grows on links, locks onto project cards with corner brackets.
-  (function () {
-    var el = document.querySelector('.cursor');
-    if (!el || !window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (el) el.remove(); return; }
-    document.documentElement.classList.add('has-cursor');
-    var x = -100, y = -100, cx = -100, cy = -100, running = false;
-    function tick() {
-      cx += (x - cx) * 0.25; cy += (y - cy) * 0.25;
-      el.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-      if (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) requestAnimationFrame(tick); else running = false;
-    }
-    function kick() { if (!running) { running = true; requestAnimationFrame(tick); } }
-    document.addEventListener('mousemove', function (e) {
-      x = e.clientX; y = e.clientY;
-      if (cx < -50) { cx = x; cy = y; }
-      el.classList.add('is-on');
-      var t = e.target.closest ? e.target : e.target.parentElement;
-      var card = t && t.closest('.card');
-      var hot = t && t.closest('a, button, [role="button"], summary, label, .slide-dots button, .video-tabs-bar button');
-      var text = t && t.closest('input, textarea, select, [contenteditable="true"]');
-      el.classList.toggle('is-card', !!card);
-      el.classList.toggle('is-link', !card && !!hot);
-      el.classList.toggle('is-off', !!text);
-      kick();
-    }, { passive: true });
-    document.addEventListener('mousedown', function () { el.classList.add('is-down'); });
-    document.addEventListener('mouseup', function () { el.classList.remove('is-down'); });
-    document.documentElement.addEventListener('mouseleave', function () { el.classList.remove('is-on'); });
-  })();
-  </script>
 </body>
 </html>
