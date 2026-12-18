@@ -101,5 +101,47 @@
     });
   })();
   </script>
+  <script>
+  // Video tabs: one player, a tab per clip (from each figure's data-label). Plays muted while
+  // on screen, and when a clip ends the next tab starts. A viewer's pause stays paused.
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.video-tabs').forEach(function (box) {
+      var tabs = box.querySelectorAll('.video-tab'); if (!tabs.length) return;
+      var bar = document.createElement('div'); bar.className = 'video-tabs-bar'; bar.setAttribute('role', 'tablist');
+      box.insertBefore(bar, box.firstChild);
+      var i = 0, onScreen = false, userPaused = false;
+      tabs.forEach(function (t, k) {
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+        b.textContent = t.dataset.label || 'Clip ' + (k + 1);
+        b.addEventListener('click', function () { userPaused = false; show(k, true); });
+        bar.appendChild(b);
+        var v = t.querySelector('video'); if (!v) return;
+        v.addEventListener('ended', function () { show((k + 1) % tabs.length, true); });
+        v.addEventListener('pause', function () { if (!v._auto && !v.ended) userPaused = true; v._auto = false; });
+        v.addEventListener('play', function () { userPaused = false; });
+      });
+      function video(k) { return tabs[k].querySelector('video'); }
+      function play(v) { if (!v || reduce || !onScreen || userPaused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      function show(k, autoplay) {
+        tabs.forEach(function (t, n) {
+          var on = n === k; t.classList.toggle('is-active', on); bar.children[n].setAttribute('aria-selected', on);
+          var v = video(n); if (v && !on && !v.paused) { v._auto = true; v.pause(); }
+        });
+        i = k; var v = video(k);
+        if (v) { if (v.preload === 'none') v.preload = 'metadata'; if (autoplay) { v.currentTime = 0; play(v); } }
+      }
+      show(0, false);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            onScreen = e.isIntersecting; var v = video(i);
+            if (onScreen) play(v); else if (v && !v.paused) { v._auto = true; v.pause(); }
+          });
+        }, { threshold: 0.4 }).observe(box);
+      }
+    });
+  })();
+  </script>
 </body>
 </html>

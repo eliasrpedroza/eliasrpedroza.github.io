@@ -4,11 +4,8 @@ context: Final Project · Embedded Systems in Robotics, Northwestern
 summary: A UR7e arm that does punch-needle embroidery on its own. It finds the hoop with AprilTags, feels for the fabric with its force-torque sensor, and stitches a built-in shape, a picture, a mouse sketch, or a Sharpie line it traces with a camera.
 order: 1
 wide: true
-thumb: /assets/img/projects/stitch/thumb.jpg
+thumb: /assets/img/projects/stitch/thumb-19.jpg
 preview: /assets/video/previews/stitch.mp4   # plays on the home-page card while hovered
-hero_video: /assets/video/stitch/reel.mp4
-hero_poster: /assets/video/stitch/reel.jpg
-hero_caption: "Highlights from the demo: a star, a labradoodle, a poppy, and a cloud, then the finished fabric. The first 3 s are real speed, the rest is sped up 10–32× (shown in the top-right corner)."
 role: "System Integrator: the pattern pipeline (pattern.py + pattern_node), connecting the vision, GUI, and stitching nodes into one flow, and the GUI's sketch and image modes"
 timeline: Nov – Dec 2026
 team: ["Oliver Sterling-Angus", "Shengyang (Simon) Wang", "Phillip Crumm"]
@@ -21,13 +18,13 @@ results:
   - "**Move the hoop, keep the design:** patterns live in the hoop's own frame, so after moving the tensioner and re-running setup, a design lands in the same spot on the fabric"
   - "**One continuous thread:** a punch needle can't jump without cutting the thread, so even filled designs are planned as a single path that never leaves the fabric"
 gallery:
-  - src: /assets/img/projects/stitch/rig.jpg
+  - src: /assets/img/projects/stitch/rig-hd.jpg
     caption: The UR7e, the hoop, and a table full of thread
-  - src: /assets/img/projects/stitch/tensioner.jpg
+  - src: /assets/img/projects/stitch/tensioner-hd.jpg
     caption: The hoop and Phillip's fabric tensioner
-  - src: /assets/img/projects/stitch/poppy.jpg
+  - src: /assets/img/projects/stitch/poppy-hd.jpg
     caption: "Up close: the poppy's outline and fill rows"
-  - src: /assets/img/projects/stitch/underside.jpg
+  - src: /assets/img/projects/stitch/underside-hd.jpg
     caption: "The back of the fabric: every punch leaves a loop"
 ---
 
@@ -39,62 +36,55 @@ Punch-needle embroidery pushes a hollow needle through fabric, and every punch l
 
 ## How It Works
 
-<div class="split" markdown="1">
-<div markdown="1">
-
 1. **Find the hoop.** A scene camera tracks two AprilTags on the tensioner and broadcasts a `platform` frame, so the hoop can sit anywhere the arm can reach
 2. **Feel the fabric.** The needle moves down at four points and stops on contact to measure the fabric height
 3. **Make a pattern.** The GUI loads a pattern, and `pattern_node` turns it into ordered stitches, each pointing the needle along its direction of travel
 4. **Stitch.** `stitch_node` places the pattern on the fabric and runs each stitch: lift, turn, slide, and punch
 
-</div>
-<div class="demo">
-  <video class="demo-media" style="aspect-ratio: 16 / 9" src="/assets/video/stitch/calibration.mp4" poster="/assets/video/stitch/calibration.jpg" muted loop playsinline controls preload="metadata" data-autoplay></video>
-  <div class="demo-text"><p>Fabric-height calibration (2×). The force plot in the corner spikes at each contact.</p></div>
-</div>
-</div>
+## See It Run
 
-## Four Ways to Make a Pattern
+Calibration first, then the four ways to make a pattern. Pick a tab, or let each clip roll into the next.
 
-<div class="demo-grid">
-  <div class="demo">
-    <video class="demo-media" style="aspect-ratio: 16 / 9" src="/assets/video/stitch/shape-mode.mp4" poster="/assets/video/stitch/shape-mode.jpg" muted loop playsinline controls preload="metadata" data-autoplay></video>
-    <div class="demo-text"><h3>1 · Shape</h3><p>A line, circle, square, star, heart, or the Northwestern N, with its size, rotation, and position set in the GUI. The preview turns red if any stitch would leave the fabric.</p></div>
-  </div>
-  <div class="demo">
-    <video class="demo-media" style="aspect-ratio: 16 / 9" src="/assets/video/stitch/image-mode.mp4" poster="/assets/video/stitch/image-mode.jpg" muted loop playsinline controls preload="metadata" data-autoplay></video>
-    <div class="demo-text"><h3>2 · Image</h3><p>Pick a picture and the outline of its biggest shape is traced. With <b>Fill inside</b>, rows fill it back and forth too.</p></div>
-  </div>
-  <div class="demo">
-    <video class="demo-media" style="aspect-ratio: 16 / 9" src="/assets/video/stitch/sketch-mode.mp4" poster="/assets/video/stitch/sketch-mode.jpg" muted loop playsinline controls preload="metadata" data-autoplay></video>
-    <div class="demo-text"><h3>3 · Sketch</h3><p>Draw on the fabric view with the mouse, or replay a saved sketch file. The poppy is a replayed sketch, stitched in a thicker yarn.</p></div>
-  </div>
-  <div class="demo">
-    <video class="demo-media" style="aspect-ratio: 16 / 9" src="/assets/video/stitch/drawing-mode.mp4" poster="/assets/video/stitch/drawing-mode.jpg" muted loop playsinline controls preload="metadata" data-autoplay></video>
-    <div class="demo-text"><h3>4 · Traced drawing</h3><p>Draw one line on the fabric with a Sharpie. The scene camera finds it, shows the skeleton for approval, and the robot stitches right over it. The tracer looks for dark marks across the whole fabric, so we covered the finished designs with paper first.</p></div>
-  </div>
+<div class="video-tabs">
+  <figure class="video-tab" data-label="Calibrate">
+    <video src="/assets/video/stitch/calibration-hd.mp4" poster="/assets/video/stitch/calibration-hd.jpg" muted playsinline controls preload="metadata"></video>
+    <figcaption><b>Fabric-height calibration (2×).</b> The needle probes four points, and the force plot in the corner spikes at each contact.</figcaption>
+  </figure>
+  <figure class="video-tab" data-label="1 · Shape">
+    <video src="/assets/video/stitch/shape-mode-hd.mp4" poster="/assets/video/stitch/shape-mode-hd.jpg" muted playsinline controls preload="none"></video>
+    <figcaption><b>Shape.</b> A line, circle, square, star, heart, or the Northwestern N, with its size, rotation, and position set in the GUI. The preview turns red if any stitch would leave the fabric.</figcaption>
+  </figure>
+  <figure class="video-tab" data-label="2 · Image">
+    <video src="/assets/video/stitch/image-mode-hd.mp4" poster="/assets/video/stitch/image-mode-hd.jpg" muted playsinline controls preload="none"></video>
+    <figcaption><b>Image.</b> Pick a picture and the outline of its biggest shape is traced. With Fill inside, rows fill it back and forth too.</figcaption>
+  </figure>
+  <figure class="video-tab" data-label="3 · Sketch">
+    <video src="/assets/video/stitch/sketch-mode-hd.mp4" poster="/assets/video/stitch/sketch-mode-hd.jpg" muted playsinline controls preload="none"></video>
+    <figcaption><b>Sketch.</b> Draw on the fabric view with the mouse, or replay a saved sketch file. The poppy is a replayed sketch, stitched in a thicker yarn.</figcaption>
+  </figure>
+  <figure class="video-tab" data-label="4 · Traced drawing">
+    <video src="/assets/video/stitch/drawing-mode-hd.mp4" poster="/assets/video/stitch/drawing-mode-hd.jpg" muted playsinline controls preload="none"></video>
+    <figcaption><b>Traced drawing.</b> Draw one line on the fabric with a Sharpie. The scene camera finds it, shows the skeleton for approval, and the robot stitches right over it. The tracer looks for dark marks across the whole fabric, so we covered the finished designs with paper first.</figcaption>
+  </figure>
 </div>
 
 ## Planned vs. Stitched
 
-<div class="demo-grid">
-  <div class="demo">
-    <a class="demo-media-link demo-media-link--fit" style="aspect-ratio: 6 / 7" href="/assets/img/projects/stitch/rviz-patterns.png"><img class="demo-media" src="/assets/img/projects/stitch/rviz-patterns.png" alt="RViz view of the four planned patterns, with an arrow for every stitch pointing along the needle heading"></a>
-    <div class="demo-text"><p>The plan in RViz. Each arrow is one stitch, pointing the way the needle faces when it punches.</p></div>
-  </div>
-  <div class="demo">
-    <a class="demo-media-link demo-media-link--fit" style="aspect-ratio: 6 / 7" href="/assets/img/projects/stitch/finished-patterns.jpg"><img class="demo-media" src="/assets/img/projects/stitch/finished-patterns.jpg" alt="The finished fabric with the star, poppy, labradoodle, and cloud stitched in the same layout as the plan"></a>
-    <div class="demo-text"><p>The finished fabric, rotated to match the plan.</p></div>
-  </div>
+<figure style="max-width: 720px; margin: 0 auto">
+<div class="demo-media slideshow" style="aspect-ratio: 4 / 3; background: #1b1b1f" data-interval="3000">
+  <a class="slide slide--contain is-active" href="/assets/img/projects/stitch/rviz-patterns.png" data-label="Planned in RViz"><img src="/assets/img/projects/stitch/rviz-patterns.png" alt="RViz view of the four planned patterns, with an arrow for every stitch pointing along the needle heading"></a>
+  <a class="slide" href="/assets/img/projects/stitch/fabric-photo.jpg" data-label="Stitched"><img src="/assets/img/projects/stitch/fabric-photo.jpg" alt="The finished fabric with the star, poppy, labradoodle, and cloud"></a>
 </div>
+<figcaption>The plan in RViz (each arrow is one stitch, pointing the way the needle faces) and the finished fabric. Hover to pause.</figcaption>
+</figure>
 
 ## My Part: pattern_node
 
 Every pattern goes through `pattern_node`. The GUI loads a shape, mouse sketch, or picture through `select_pattern`, a Sharpie drawing comes from Phillip's `get_skeleton` service, and Simon's `fabric_bound` says where the fabric is. Out comes one list of stitches, each with an (x, y) and a heading, latched so `stitch_node` gets it even if it starts later. If a new pattern can't be built (it leaves the fabric, or a drawing has more than one stroke), nothing changes and the GUI shows why.
 
 <figure>
-  <a href="/assets/img/projects/stitch/pattern-flow.svg"><img src="/assets/img/projects/stitch/pattern-flow.svg" alt="Block diagram: the GUI, edge_extraction, and platform_node feed pattern_node, which orders, straightens, resamples, and checks the pattern, then sends stitches to stitch_node and a marker to RViz"></a>
-  <figcaption>How pattern_node connects to the rest of the system. Green is mine.</figcaption>
+  <a href="/assets/img/projects/stitch/pattern-flow-v2.svg"><img src="/assets/img/projects/stitch/pattern-flow-v2.svg" alt="Block diagram of pattern_node. It serves select_pattern to the GUI, calls and awaits get_skeleton from edge_extraction, subscribes to fabric_bound from platform_node, and publishes pattern to stitch_node and the GUI and pattern_marker to RViz"></a>
+  <figcaption>How pattern_node talks to the rest of the system: the service it provides, the service it calls (and waits on), what it subscribes to, and what it publishes. Green is mine.</figcaption>
 </figure>
 
 Each source arrives messy in a different way, and the pattern library (`pattern.py`) cleans it up into stitches the robot can follow.

@@ -342,6 +342,18 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 .slide-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1.5px solid #fff; background: rgba(20, 20, 20, .45); cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 .slide-dots button[aria-current="true"] { background: #fff; }
 
+/* ───────────────── Video tabs (one big player, tabs to switch, each clip rolls into the next) ───────────────── */
+.video-tabs { margin: 18px 0 8px; }
+.video-tabs-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.video-tabs-bar button { font: 500 13px/1 var(--mono); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.video-tabs-bar button:hover { border-color: var(--accent-fill); color: var(--accent); }
+.video-tabs-bar button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent-fill); color: var(--accent); }
+.video-tab { display: none; margin: 0; }
+.video-tab.is-active { display: block; }
+.video-tab video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: var(--radius); }
+.video-tab figcaption { margin: 10px 4px 0; font-size: 15px; color: var(--ink-2); }
+.video-tab figcaption b { color: var(--ink); }
+
 /* Document buttons (paper, slides…) under the facts row */
 .doc-links { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 24px; }
 .credit { color: var(--muted); font-size: 13px; }
