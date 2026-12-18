@@ -6,7 +6,7 @@ order: 2
 wide: true
 compact_top: true
 thumb: /assets/img/projects/sort/thumb-arm.jpg
-preview: /assets/video/previews/sort.mp4   # plays on the home-page card while hovered
+preview: /assets/video/previews/sort-bins.mp4   # plays on the home-page card while hovered
 timeline: Oct – Dec 2026
 tags: [Machine Learning, NumPy, OpenCV, Python, RealSense]
 repo: https://github.com/eliasrpedroza/learning_to_sort
