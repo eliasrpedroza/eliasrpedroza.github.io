@@ -58,7 +58,7 @@ layout: default
     <dl class="facts">
       {% if page.role %}<div class="fact fact--wide"><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
       {% if page.timeline %}<div class="fact fact--narrow"><dt>Timeline</dt><dd>{{ page.timeline }}</dd></div>{% endif %}
-      {% if page.team %}<div class="fact fact--wide"><dt>Team</dt><dd>Group project with {% for name in page.team %}{% assign url = page.team_links[name] %}{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}{% unless forloop.last %}{% if forloop.rindex == 2 %}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif %}{% endunless %}{% endfor %}{% if page.team_note %}<br><span class="fact-note">{{ page.team_note }}</span>{% endif %}</dd></div>{% endif %}
+      {% if page.team %}<div class="fact fact--wide"><dt>Team</dt><dd>Group project with {% for name in page.team %}{% assign url = page.team_links[name] %}{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}{% unless forloop.last %}{% if forloop.rindex == 2 %}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif %}{% endunless %}{% endfor %}{% if page.team_note %}{% assign notes = page.team_note | split: " · " %}{% for n in notes %}<br><span class="fact-note">{{ n }}</span>{% endfor %}{% endif %}</dd></div>{% endif %}
       {% if page.tags %}<div class="fact"><dt>Tools</dt><dd><ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>{% endif %}
     </dl>
 

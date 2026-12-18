@@ -423,16 +423,18 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 ::selection { background: #c3e5f8; color: #12324a; }
 :root[data-theme="dark"] ::selection { background: #2c6a92; color: #f1f8fd; }
 
-/* ---------- Greetings + menu name in Mali Bold Italic (closest free match to Barro) (SIL Open Font License, loaded in default.html) ---------- */
-:root { --display: "Mali", var(--sans); }
-.intro-name, .about-top h1.greeting, .brand { font-family: var(--display); font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: .01em; }
-.intro-name { font-size: 46px; line-height: 1.1; margin-bottom: 6px; }
-.about-top h1.greeting { font-size: 46px; line-height: 1.05; margin-bottom: 16px; }
+/* ---------- Greetings + menu name in Gaegu Bold (hand-printed, SIL OFL, loaded in default.html) ---------- */
+:root { --display: "Gaegu", var(--sans); }
+.intro-name, .about-top h1.greeting, .brand { font-family: var(--display); font-weight: 700; }
+.intro-name, .about-top h1.greeting { letter-spacing: .01em; }
+.brand { text-transform: uppercase; letter-spacing: .1em; }
+.intro-name { font-size: 54px; line-height: 1.05; margin-bottom: 4px; }
+.about-top h1.greeting { font-size: 54px; line-height: 1.05; margin-bottom: 14px; }
 .brand { font-size: 20px; }
 @media (max-width: 640px) {
-  .intro-name { font-size: 34px; }
-  .about-top h1.greeting { font-size: 32px; line-height: 76px; }
-  .brand { font-size: 16px; }
+  .intro-name { font-size: 42px; }
+  .about-top h1.greeting { font-size: 38px; line-height: 76px; }
+  .brand { font-size: 17px; letter-spacing: .06em; }
   .nav { gap: 11px; }
 }
 
@@ -460,5 +462,7 @@ body { background-image: radial-gradient(circle, var(--grid-dot) 1.1px, transpar
 @media print { body { background-image: none; } }
 
 /* ---------- Teammate links on the Team line ---------- */
-.fact dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color .15s ease, color .15s ease; }
-.fact dd a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.fact dd a { color: var(--accent); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.fact dd a::after { content: "↗"; display: inline-block; font-size: .78em; margin-left: 2px; opacity: .65; transition: transform .15s ease, opacity .15s ease; }
+.fact dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fact dd a:hover::after { transform: translate(1px, -1px); opacity: 1; }
