@@ -160,5 +160,44 @@
     });
   })();
   </script>
+  <script>
+  // Reading progress line under the menu, on project pages only
+  (function () {
+    var art = document.querySelector('article.project'), hdr = document.querySelector('.site-header');
+    if (!art || !hdr) return;
+    var bar = document.createElement('div'); bar.className = 'read-progress'; bar.setAttribute('aria-hidden', 'true');
+    hdr.appendChild(bar);
+    var ticking = false;
+    function update() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // Fade-in: sections and cards below the fold rise in once as they scroll into view
+  (function () {
+    if (!('IntersectionObserver' in window) || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = document.querySelectorAll('.grid > .card, .card-stack > .card, .prose > *, .project .results, .about-section, .timeline > li, .now-note');
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; io.unobserve(el);
+        el.style.transitionDelay = Math.min(n++, 3) * 80 + 'ms';
+        el.classList.add('is-in');
+        setTimeout(function () { el.classList.remove('reveal', 'is-in'); el.style.transitionDelay = ''; }, 900 + n * 80);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh * 0.92) return;   // already on screen: leave it alone
+      el.classList.add('reveal'); io.observe(el);
+    });
+  })();
+  </script>
 </body>
 </html>
