@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 1000 434" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#77716a"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3f9a62"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d6d1c6; stroke-width: 1.5; }
+      .mine { fill: #e2f2e6; stroke: #3f9a62; stroke-width: 2; }
+      .t { font-size: 17px; font-weight: 600; fill: #1d1b18; }
+      .code { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+      .s { font-size: 13.5px; fill: #77716a; }
+      .who { font-size: 12.5px; fill: #77716a; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+      .whome { font-size: 12.5px; fill: #2f7a4c; font-weight: 600; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+      .lbl { font-size: 12.5px; fill: #4a463f; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+      .lblg { font-size: 12.5px; fill: #2f7a4c; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+      .ln { stroke: #77716a; stroke-width: 1.6; fill: none; }
+      .lng { stroke: #3f9a62; stroke-width: 2.2; fill: none; }
+      .step { fill: #ffffff; stroke: #a8dcb6; stroke-width: 1.2; }
+      .st { font-size: 13.5px; fill: #1d1b18; }
+      .num { font-size: 12px; fill: #2f7a4c; font-weight: 700; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="70" width="1000" height="434" fill="#ffffff"/>
+
+  <!-- Inputs (left column) -->
+  <rect class="box" x="20" y="84" width="235" height="92" rx="10"/>
+  <text class="t code" x="38" y="114">gui</text>
+  <text class="s" x="38" y="137">shape · image · mouse sketch</text>
+  <text class="who" x="38" y="159">Oliver + Elias (modes)</text>
+
+  <rect class="box" x="20" y="214" width="235" height="92" rx="10"/>
+  <text class="t code" x="38" y="244">edge_extraction</text>
+  <text class="s" x="38" y="267">Sharpie line → 1 px skeleton</text>
+  <text class="who" x="38" y="289">Phillip</text>
+
+  <rect class="box" x="20" y="394" width="235" height="92" rx="10"/>
+  <text class="t code" x="38" y="424">platform_node</text>
+  <text class="s" x="38" y="447">AprilTags → platform frame</text>
+  <text class="who" x="38" y="469">Simon</text>
+
+  <!-- pattern_node (center) -->
+  <rect class="mine" x="370" y="84" width="280" height="352" rx="12"/>
+  <text class="t code" x="390" y="116">pattern_node</text>
+  <text class="s" x="390" y="138">+ pattern.py library</text>
+  <text class="whome" x="390" y="160">Elias</text>
+
+  <rect class="step" x="388" y="178" width="244" height="38" rx="7"/>
+  <text class="num" x="402" y="202">1</text><text class="st" x="422" y="202">order points into strokes</text>
+  <rect class="step" x="388" y="224" width="244" height="38" rx="7"/>
+  <text class="num" x="402" y="248">2</text><text class="st" x="422" y="248">straighten wobbles (RDP)</text>
+  <rect class="step" x="388" y="270" width="244" height="38" rx="7"/>
+  <text class="num" x="402" y="294">3</text><text class="st" x="422" y="294">resample, keep corners</text>
+  <rect class="step" x="388" y="316" width="244" height="38" rx="7"/>
+  <text class="num" x="402" y="340">4</text><text class="st" x="422" y="340">heading for every stitch</text>
+  <rect class="step" x="388" y="362" width="244" height="38" rx="7"/>
+  <text class="num" x="402" y="386">5</text><text class="st" x="422" y="386">check inside fabric_bound</text>
+
+  <!-- Outputs (right column) -->
+  <rect class="box" x="745" y="84" width="235" height="92" rx="10"/>
+  <text class="t code" x="763" y="114">stitch_node</text>
+  <text class="s" x="763" y="137">probe height, then stitch</text>
+  <text class="who" x="763" y="159">Oliver</text>
+
+  <rect class="box" x="745" y="234" width="235" height="62" rx="10"/>
+  <text class="t" x="763" y="262">UR7e + needle</text>
+  <text class="s" x="763" y="283">lift · turn · slide · punch</text>
+
+  <rect class="box" x="745" y="374" width="235" height="62" rx="10"/>
+  <text class="t" x="763" y="402">RViz</text>
+  <text class="s" x="763" y="423">one arrow per stitch</text>
+
+  <!-- gui <-> pattern_node -->
+  <path class="lng" d="M255 112 L 362 112" marker-end="url(#g)"/>
+  <text class="lblg" x="259" y="102" font-size="11.5">select_pattern</text>
+  <path class="ln" d="M370 150 L 263 150" marker-end="url(#a)"/>
+  <text class="lbl" x="270" y="170">preview</text>
+
+  <!-- edge_extraction -> pattern_node -->
+  <path class="lng" d="M255 260 L 362 260" marker-end="url(#g)"/>
+  <text class="lblg" x="264" y="250">get_skeleton</text>
+
+  <!-- platform_node -> pattern_node -->
+  <path class="ln" d="M255 440 L 310 440 Q 322 440 330 430 L 362 400" marker-end="url(#a)"/>
+  <text class="lbl" x="262" y="462">fabric_bound</text>
+
+  <!-- platform_node -> edge_extraction -->
+  <path class="ln" d="M137 394 L 137 314" marker-end="url(#a)"/>
+  <text class="lbl" x="146" y="360">fabric_topdown</text>
+  <text class="lbl" x="146" y="377">+ fabric_bound</text>
+
+  <!-- pattern_node -> stitch_node -->
+  <path class="lng" d="M650 130 L 737 130" marker-end="url(#g)"/>
+  <text class="lblg" x="660" y="118">pattern</text>
+  <text class="lbl" x="660" y="150">x, y,</text>
+  <text class="lbl" x="660" y="166">heading</text>
+
+  <!-- stitch_node -> UR7e -->
+  <path class="ln" d="M862 176 L 862 226" marker-end="url(#a)"/>
+  <text class="lbl" x="872" y="206">MoveIt</text>
+
+  <!-- pattern_node -> RViz -->
+  <path class="ln" d="M650 405 L 737 405" marker-end="url(#a)"/>
+  <text class="lbl" x="660" y="395">marker</text>
+
+  <!-- platform TF note -->
+  <text class="lbl" x="745" y="470">stitch_node also reads the</text>
+  <text class="lbl" x="745" y="488">platform frame from Simon's node</text>
+</svg>

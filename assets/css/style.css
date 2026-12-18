@@ -132,6 +132,11 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
   .card-stack:not(.span-d1) .card--row .card-body { padding: 12px 20px; gap: 4px; }
   .card-stack:not(.span-d1) .card--row .card-context { white-space: normal; }
   .card-stack:not(.span-d1) .card--row .card-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.45; }
+  /* When the last row is only the stack (regular cards fill every row), there's no row height
+     to borrow, so lay the compact cards side by side instead */
+  .card-stack.span-d3 { contain: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card-stack.span-d3 .stack-label { grid-column: 1 / -1; }
+  .card-stack.span-d3 .card--row { min-height: 128px; }
 }
 
 /* "Now" line above the project grid */
@@ -252,7 +257,8 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; text-align
 /* ───────────────── Responsive ───────────────── */
 @media (max-width: 960px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card-stack.span-t2 { grid-column: 1 / -1; }
+  .card-stack.span-t2 { grid-column: 1 / -1; contain: none; }
+  .card-stack.span-t2 .card--row { flex: none; min-height: 110px; }
   .prose .wide { margin-left: 0; margin-right: 0; }
 }
 @media (max-width: 640px) {
