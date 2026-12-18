@@ -423,11 +423,29 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 ::selection { background: #c3e5f8; color: #12324a; }
 :root[data-theme="dark"] ::selection { background: #2c6a92; color: #f1f8fd; }
 
-/* ---------- Greeting in Comico (Fontshare, ITF Free Font License, loaded in default.html) ---------- */
-.intro-name { font-family: "Comico", var(--sans); font-weight: 400; letter-spacing: .01em; font-size: 48px; line-height: 1.05; margin-bottom: 6px; }
-@media (max-width: 640px) { .intro-name { font-size: 36px; } }
-.brand { font-family: "Comico", var(--sans); font-weight: 400; font-size: 21px; letter-spacing: .02em; }
-@media (max-width: 640px) { .brand { font-size: 16px; letter-spacing: 0; } }
+/* ---------- Greetings + menu name in Mali Bold Italic (closest free match to Barro) (SIL Open Font License, loaded in default.html) ---------- */
+:root { --display: "Mali", var(--sans); }
+.intro-name, .about-top h1.greeting, .brand { font-family: var(--display); font-weight: 700; font-style: italic; text-transform: uppercase; letter-spacing: .01em; }
+.intro-name { font-size: 46px; line-height: 1.1; margin-bottom: 6px; }
+.about-top h1.greeting { font-size: 46px; line-height: 1.05; margin-bottom: 16px; }
+.brand { font-size: 20px; }
+@media (max-width: 640px) {
+  .intro-name { font-size: 34px; }
+  .about-top h1.greeting { font-size: 32px; line-height: 76px; }
+  .brand { font-size: 16px; }
+  .nav { gap: 11px; }
+}
+
+/* ---------- Divider lines in the cursor's pastel blue ---------- */
+:root { --rule: #a9d1f0; }
+:root[data-theme="dark"] { --rule: #2f5f86; }
+.now-note { border-top: 1.5px solid var(--rule); }
+.now-note + .now-note { border-top: 0; }
+.facts { border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
+.about-section > h2 { border-bottom: 1.5px solid var(--rule); }
+.timeline li { border-bottom: 1px solid var(--rule); }
+.site-footer { border-top: 1.5px solid var(--rule); }
+.site-header { border-bottom-color: var(--rule) !important; }
 
 /* ---------- Crayon doodle beside the greeting (hidden on phones) ---------- */
 :root { --d-ink: #3f5fd0; --d-fill: #9cc3f2; }
@@ -440,3 +458,7 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 :root[data-theme="dark"] { --grid-dot: rgba(220, 225, 235, .11); }
 body { background-image: radial-gradient(circle, var(--grid-dot) 1.1px, transparent 1.5px); background-size: 24px 24px; background-attachment: fixed; }
 @media print { body { background-image: none; } }
+
+/* ---------- Teammate links on the Team line ---------- */
+.fact dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color .15s ease, color .15s ease; }
+.fact dd a:hover { color: var(--accent); text-decoration-color: currentColor; }

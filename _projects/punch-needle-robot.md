@@ -10,6 +10,10 @@ preview: /assets/video/previews/stitch.mp4   # plays on the home-page card while
 role: "System Integrator: the pattern pipeline (pattern.py + pattern_node), tying vision, GUI, and stitching into one flow, and the GUI's sketch and image modes"
 timeline: Nov – Dec 2026
 team: ["Oliver Sterling-Angus", "Shengyang (Simon) Wang", "Phillip Crumm"]
+team_links:
+  "Oliver Sterling-Angus": https://www.linkedin.com/in/oliver-sterling-angus-76469b236/
+  "Shengyang (Simon) Wang": https://www.linkedin.com/in/shengyang-wang-98b009255/
+  "Phillip Crumm": https://www.linkedin.com/in/phillip-crumm/
 team_note: "Oliver: stitching + height probing · Simon: calibration + AprilTag tracking · Phillip: drawing vision + fabric tensioner"
 tags: [ROS 2, MoveIt, OpenCV, Python, UR7e]
 repo: https://github.com/eliasrpedroza/punch-needle-embroidery
