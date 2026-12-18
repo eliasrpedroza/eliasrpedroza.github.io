@@ -140,3 +140,13 @@ As System Integrator, I also brought Phillip's vision branch into the main syste
     <p>Once approved, <code>get_skeleton</code> hands <code>pattern_node</code> every skeleton pixel as a point in meters, in no particular order, and putting them back in order is step 1 in my pipeline. Phillip also built the fabric tensioner that keeps the fabric taut in the hoop.</p>
   </div></div>
 </div>
+
+## Punch Needling Tips from a Non-Crafty Engineer
+
+I'm not very crafty or artsy (I wish I were), so I learned punch needling right alongside the robot. If you want to try it yourself, here's what I picked up.
+
+- **Pull the fabric drum-tight.** Tight fabric lets the needle pierce cleanly, and friction from the weave is the only thing holding each loop in place. That's what Phillip's tensioner is for
+- **Punch to the same depth every time.** Consistent depth gives consistent loops. It's why the robot measures the fabric height before it starts
+- **Keep stitches evenly spaced.** Even spacing keeps the tension between stitches even, so the robot resamples every pattern to a fixed stitch length
+- **Leave the loose thread loose.** The stitches behind you are only held by friction, so a tug on the thread can pull them right back out. That's also why the robot never makes long jumps between stitches
+- **Point the open side of the needle toward your next stitch.** It's why every stitch in the pattern carries a heading, and why the robot turns the needle before each slide
