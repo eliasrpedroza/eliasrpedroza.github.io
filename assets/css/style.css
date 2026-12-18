@@ -54,9 +54,9 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
 
 /* ───────────────── Header / footer ───────────────── */
 .site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
-/* Frosted glass: faint UR-style blue + blur where supported, solid otherwise */
-:root { --nav-glass: rgba(188, 221, 243, 0.6); --nav-glass-line: rgba(110, 170, 212, 0.4); }
-:root[data-theme="dark"] { --nav-glass: rgba(16, 40, 58, 0.5); --nav-glass-line: rgba(90, 160, 210, 0.25); }
+/* Frosted glass: neutral silver + blur where supported, solid otherwise */
+:root { --nav-glass: rgba(228, 230, 233, 0.62); --nav-glass-line: rgba(160, 166, 174, 0.45); }
+:root[data-theme="dark"] { --nav-glass: rgba(44, 46, 50, 0.6); --nav-glass-line: rgba(120, 126, 134, 0.3); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header {
     background: var(--nav-glass);
@@ -401,10 +401,10 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 /* Charts placed as demo media: show the whole figure on white, never cropped */
 .demo-media--plot { object-fit: contain; background: #fff; }
 
-/* ---------- Icy snowflake cursor (mouse/trackpad only) ---------- */
+/* ---------- Pastel blue cursor (mouse/trackpad only) ---------- */
 @media (hover: hover) and (pointer: fine) {
-  html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13.00 10.80L13.00 1.80 M13.00 6.28L10.45 3.45 M13.00 6.28L15.55 3.45 M11.09 11.90L3.30 7.40 M7.18 9.64L3.46 10.43 M7.18 9.64L6.00 6.02 M11.09 14.10L3.30 18.60 M7.18 16.36L6.00 19.98 M7.18 16.36L3.46 15.57 M13.00 15.20L13.00 24.20 M13.00 19.72L15.55 22.55 M13.00 19.72L10.45 22.55 M14.91 14.10L22.70 18.60 M18.82 16.36L22.54 15.57 M18.82 16.36L20.00 19.98 M14.91 11.90L22.70 7.40 M18.82 9.64L20.00 6.02 M18.82 9.64L22.54 10.43' stroke='%234A8DB8' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='13.0' cy='13.0' r='2.3' fill='%23FFFFFF' stroke='%234A8DB8' stroke-width='1.1'/%3E%3Cpath d='M13.00 10.80L13.00 1.80 M13.00 6.28L10.45 3.45 M13.00 6.28L15.55 3.45 M11.09 11.90L3.30 7.40 M7.18 9.64L3.46 10.43 M7.18 9.64L6.00 6.02 M11.09 14.10L3.30 18.60 M7.18 16.36L6.00 19.98 M7.18 16.36L3.46 15.57 M13.00 15.20L13.00 24.20 M13.00 19.72L15.55 22.55 M13.00 19.72L10.45 22.55 M14.91 14.10L22.70 18.60 M18.82 16.36L22.54 15.57 M18.82 16.36L20.00 19.98 M14.91 11.90L22.70 7.40 M18.82 9.64L20.00 6.02 M18.82 9.64L22.54 10.43' stroke='%23DDF4FF' stroke-width='1.1' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 13 13, auto; }
-  a, button, summary, label, select, [role="button"], .card, .slide-dots button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M15.00 12.80L15.00 1.80 M15.00 7.08L12.00 3.74 M15.00 7.08L18.00 3.74 M13.09 13.90L3.57 8.40 M8.14 11.04L3.75 11.97 M8.14 11.04L6.75 6.77 M13.09 16.10L3.57 21.60 M8.14 18.96L6.75 23.23 M8.14 18.96L3.75 18.03 M15.00 17.20L15.00 28.20 M15.00 22.92L18.00 26.26 M15.00 22.92L12.00 26.26 M16.91 16.10L26.43 21.60 M21.86 18.96L26.25 18.03 M21.86 18.96L23.25 23.23 M16.91 13.90L26.43 8.40 M21.86 11.04L23.25 6.77 M21.86 11.04L26.25 11.97' stroke='%232F6F9A' stroke-width='2.9' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='15.0' cy='15.0' r='2.3' fill='%23FFFFFF' stroke='%232F6F9A' stroke-width='1.1'/%3E%3Cpath d='M15.00 12.80L15.00 1.80 M15.00 7.08L12.00 3.74 M15.00 7.08L18.00 3.74 M13.09 13.90L3.57 8.40 M8.14 11.04L3.75 11.97 M8.14 11.04L6.75 6.77 M13.09 16.10L3.57 21.60 M8.14 18.96L6.75 23.23 M8.14 18.96L3.75 18.03 M15.00 17.20L15.00 28.20 M15.00 22.92L18.00 26.26 M15.00 22.92L12.00 26.26 M16.91 16.10L26.43 21.60 M21.86 18.96L26.25 18.03 M21.86 18.96L23.25 23.23 M16.91 13.90L26.43 8.40 M21.86 11.04L23.25 6.77 M21.86 11.04L26.25 11.97' stroke='%23A6E0F8' stroke-width='1.3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 15 15, pointer; }
+  html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5 V19.5 L8.4 15.4 L11.3 21.8 L14 20.6 L11.2 14.3 H17.2 Z' fill='%23B4D9F3' stroke='%232F5F86' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto; }
+  a, button, summary, label, select, [role="button"], .card, .slide-dots button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M8 13.6 V3.6 a1.5 1.5 0 0 1 3 0 V9.6 a1.25 1.25 0 0 1 2.5 0 V10.4 a1.25 1.25 0 0 1 2.5 0 V11.2 a1.25 1.25 0 0 1 2.5 0 V16 c0 3.6 -2.4 6.2 -5.6 6.2 H11.6 c-2 0 -3.2 -1 -4.3 -2.6 L3.8 14.2 a1.35 1.35 0 0 1 2.2 -1.6 Z' fill='%23B4D9F3' stroke='%232F5F86' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M11 10.2 V13.2 M13.5 10.6 V13.2 M16 11.4 V13.2' stroke='%232F5F86' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") 9 2, pointer; }
   input, textarea, [contenteditable="true"] { cursor: text; }
 }
 
