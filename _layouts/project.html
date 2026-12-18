@@ -56,10 +56,10 @@ layout: default
     {% endif %}
 
     <dl class="facts">
-      {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
-      {% if page.timeline %}<div><dt>Timeline</dt><dd>{{ page.timeline }}</dd></div>{% endif %}
-      {% if page.team %}<div><dt>Team</dt><dd>Group project with {{ page.team | array_to_sentence_string }}{% if page.team_note %}<br><span class="fact-note">{{ page.team_note }}</span>{% endif %}</dd></div>{% endif %}
-      {% if page.tags %}<div><dt>Tools</dt><dd><ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>{% endif %}
+      {% if page.role %}<div class="fact fact--wide"><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      {% if page.timeline %}<div class="fact fact--narrow"><dt>Timeline</dt><dd>{{ page.timeline }}</dd></div>{% endif %}
+      {% if page.team %}<div class="fact fact--wide"><dt>Team</dt><dd>Group project with {{ page.team | array_to_sentence_string }}{% if page.team_note %}<br><span class="fact-note">{{ page.team_note }}</span>{% endif %}</dd></div>{% endif %}
+      {% if page.tags %}<div class="fact"><dt>Tools</dt><dd><ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>{% endif %}
     </dl>
 
     {% if page.docs %}

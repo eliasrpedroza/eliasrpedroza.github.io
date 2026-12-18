@@ -361,7 +361,11 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 /* ───────────────── Compact top (opt-in per page with compact_top: true) ───────────────── */
 /* Facts in one row and Results in two columns, so the media starts sooner */
 @media (min-width: 761px) {
-  .project--compact .facts { grid-template-columns: 1.5fr .7fr 1.5fr 1fr; gap: 12px 24px; padding: 14px 0; margin-bottom: 20px; }
+  /* flex so the row adapts to however many facts the page has (solo pages have no Role or Team) */
+  .project--compact .facts { display: flex; flex-wrap: nowrap; gap: 12px 28px; padding: 14px 0; margin-bottom: 20px; }
+  .project--compact .facts .fact { flex: 1 1 0; min-width: 0; }
+  .project--compact .facts .fact--wide { flex: 1.6 1 0; }
+  .project--compact .facts .fact--narrow { flex: 0 0 auto; }
   .project--compact .facts dt { margin-bottom: 6px; }
   .project--compact .facts dd { font-size: 14px; line-height: 1.45; }
   .project--compact .fact-note { font-size: 12.5px; }

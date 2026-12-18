@@ -12,7 +12,7 @@ timeline: Nov – Dec 2026
 team: ["Oliver Sterling-Angus", "Shengyang (Simon) Wang", "Phillip Crumm"]
 team_note: "Oliver: stitching + height probing · Simon: calibration + AprilTag tracking · Phillip: drawing vision + fabric tensioner"
 tags: [ROS 2, MoveIt, OpenCV, Python, UR7e]
-# repo: https://github.com/eliasrpedroza/punch-needle-embroidery   # uncomment once the public repo exists
+repo: https://github.com/eliasrpedroza/punch-needle-embroidery
 results:
   - "**Four ways to make a pattern:** a shape, a picture, a mouse sketch, or a Sharpie line traced by a camera, all turned into the same list of stitches"
   - "**Finds the fabric on its own:** AprilTags locate the hoop, and the force-torque sensor stops the needle the moment it touches the fabric"

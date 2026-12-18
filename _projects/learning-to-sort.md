@@ -5,9 +5,8 @@ summary: A camera, a small robot arm, and a classifier I trained from scratch. A
 order: 2
 wide: true
 compact_top: true
-thumb: /assets/img/projects/sort/thumb.jpg
+thumb: /assets/img/projects/sort/thumb-arm.jpg
 preview: /assets/video/previews/sort.mp4   # plays on the home-page card while hovered
-role: "Solo project: dataset, segmentation, features, softmax regression with my own gradient descent, the experiments, camera-to-arm calibration, and the sorting robot"
 timeline: Oct – Dec 2026
 tags: [Machine Learning, NumPy, OpenCV, Python, RealSense]
 repo: https://github.com/eliasrpedroza/learning_to_sort
@@ -125,7 +124,7 @@ For a nonlinear version, I add every square and pairwise product of the features
 <figure>
 <div class="demo-media slideshow" style="aspect-ratio: 4 / 3" data-interval="3500">
   <a class="slide is-active" href="/assets/img/projects/sort/demo-frame.jpg" data-label="What the classifier sees"><img src="/assets/img/projects/sort/demo-frame.jpg" alt="Camera view of the mat with each part outlined and labeled with its predicted shape and confidence"></a>
-  <a class="slide" href="/assets/img/projects/sort/setup-43.jpg" data-label="The setup"><img src="/assets/img/projects/sort/setup-43.jpg" alt="The PincherX 100 arm, the RealSense on a tripod, the green mat with white parts, and the bins"></a>
+  <a class="slide" href="/assets/img/projects/sort/grasp-43.jpg" data-label="Grasping a triangle"><img src="/assets/img/projects/sort/grasp-43.jpg" alt="The PincherX 100 grasping a triangular prism from the green mat, with the other parts and the bins around it"></a>
 </div>
 </figure>
 </div>
