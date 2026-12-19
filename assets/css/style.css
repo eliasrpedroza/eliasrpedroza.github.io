@@ -277,7 +277,7 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; text-align
   .wrap { padding: 0 16px; }
   .nav { gap: 14px; font-size: 14px; }
   .nav-icons { display: none; }
-  .intro { gap: 16px; padding-top: 24px; align-items: flex-start; }
+  .intro { gap: 16px; padding-top: 24px; padding-bottom: 22px; align-items: flex-start; }
   .intro-photo { width: 64px; height: 64px; }
   .intro-name { font-size: 24px; }
   .intro-line { font-size: 15px; }
