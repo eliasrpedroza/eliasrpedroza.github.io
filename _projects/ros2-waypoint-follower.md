@@ -12,7 +12,7 @@ hero_portrait: true
 hero_side: true
 hero_caption: "Load, start, pause, and resume through the /toggle service, then one full lap through six waypoints (2× speed while moving). Pink markers point to the next waypoint. Orange is the path driven."
 timeline: Oct 2026
-tags: [ROS 2, Python, Feedback control, Linux]
+tags: [Feedback control]
 results:
   - "**Closed-loop control at 100 Hz** reaches every waypoint despite noise on every velocity command"
   - "**One lap in 19.13 s:** drove 32.86 m vs. the 33.19 m straight-line loop, cutting corners within the 0.04 m arrival tolerance"

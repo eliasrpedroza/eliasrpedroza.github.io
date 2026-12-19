@@ -12,7 +12,7 @@ hero_portrait: true
 hero_side: true
 hero_caption: "Five drops in a row. The robot catches the three it can reach in time and skips the other two. Drops 1 and 2 are the same spot, but from 5 m there isn't enough fall time to get there."
 timeline: Oct 2026
-tags: [ROS 2, Python, URDF, tf2, Automated testing]
+tags: [tf2, Odometry, Automated testing]
 results:
   - "**Catch or skip?** The robot decides from the brick's fall time vs. how far it can drive in that time"
   - "**Odometry-based control:** the controller never sees the robot's true position. It estimates it from wheel angles and drives at 100 Hz"

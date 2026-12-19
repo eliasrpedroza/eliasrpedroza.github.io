@@ -5,7 +5,7 @@ group: ROS 2 Foundations   # small card in the "ROS 2 Foundations" stack on the 
 summary: A two-wheeled robot in Gazebo that never turns. It drives back and forth along a line by braking hard enough to flip end over end.
 order: 7
 pdf: false
-thumb: /assets/img/projects/flip/thumb-gazebo.jpg
+thumb: /assets/img/projects/flip/thumb-gazebo-v2.jpg
 preview: /assets/video/previews/flip-gazebo.mp4   # plays on the home-page card while hovered
 hero_video: /assets/video/flip/flip.mp4
 hero_poster: /assets/video/flip/flip.jpg
@@ -13,7 +13,7 @@ hero_portrait: true
 hero_side: true
 hero_caption: "The robot in Gazebo (top) and RViz (bottom), reversing every 1.5 s. Each reversal flips it onto its other caster and it drives back the other way. The red arrows are its odometry."
 timeline: Nov 2026
-tags: [ROS 2, Gazebo, URDF, Python]
+tags: [Gazebo, Xacro]
 results:
   - "**Flips instead of turning:** both wheels always get the same speed, and reversing them every 1.5 s at 2.5 m/s throws the body up and over the axle"
   - "**Sized with physics, not trial and error:** the rear only lifts if the braking deceleration beats a > g·d/h, so the wheels get high friction (μ = 10) and the body is short (d/h = 1)"
