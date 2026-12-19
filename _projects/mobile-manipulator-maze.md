@@ -8,31 +8,31 @@ hero_side: true
 hero_slides_ratio: 1 / 1
 hero_slides_interval: 2600
 hero_slides:
-  - src: /assets/img/projects/maze/run-1.jpg
+  - src: /assets/img/projects/maze/run-9.jpg
     label: Run · 1
     alt: Still from the scored run in the maze
-  - src: /assets/img/projects/maze/run-2.jpg
+  - src: /assets/img/projects/maze/run-8.jpg
     label: Run · 2
     alt: Still from the scored run in the maze
-  - src: /assets/img/projects/maze/run-3.jpg
+  - src: /assets/img/projects/maze/run-7.jpg
     label: Run · 3
     alt: Still from the scored run in the maze
-  - src: /assets/img/projects/maze/run-4.jpg
+  - src: /assets/img/projects/maze/run-6.jpg
     label: Run · 4
     alt: Still from the scored run in the maze
   - src: /assets/img/projects/maze/run-5.jpg
     label: Run · 5
     alt: Still from the scored run in the maze
-  - src: /assets/img/projects/maze/run-6.jpg
+  - src: /assets/img/projects/maze/run-4.jpg
     label: Run · 6
     alt: Still from the scored run in the maze
-  - src: /assets/img/projects/maze/run-7.jpg
+  - src: /assets/img/projects/maze/run-3.jpg
     label: Run · 7
     alt: Still from the scored run in the maze
-  - src: /assets/img/projects/maze/run-8.jpg
+  - src: /assets/img/projects/maze/run-2.jpg
     label: Run · 8
     alt: Still from the scored run in the maze
-  - src: /assets/img/projects/maze/run-9.jpg
+  - src: /assets/img/projects/maze/run-1.jpg
     label: Run · 9
     alt: Still from the scored run in the maze
 hero_caption: "Stills from the scored run, sharpened from phone video. Near the end the gripper reaches the last sock but can't hold it."

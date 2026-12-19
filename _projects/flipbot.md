@@ -5,7 +5,7 @@ group: ROS 2 Foundations   # small card in the "ROS 2 Foundations" stack on the 
 summary: A two-wheeled robot in Gazebo that never turns. It drives back and forth along a line by braking hard enough to flip end over end.
 order: 7
 pdf: false
-thumb: /assets/img/projects/flip/thumb-gazebo-v2.jpg
+thumb: /assets/img/projects/flip/thumb-gazebo-v3.jpg
 preview: /assets/video/previews/flip-gazebo.mp4   # plays on the home-page card while hovered
 hero_video: /assets/video/flip/flip.mp4
 hero_poster: /assets/video/flip/flip.jpg
