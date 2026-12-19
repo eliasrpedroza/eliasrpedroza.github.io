@@ -115,9 +115,9 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
 .card-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
 .card.is-previewing .card-preview { opacity: 1; }
 @media (hover: none) { .card-cta { opacity: 1; transform: none; } }
-.card-media { aspect-ratio: 16 / 10; background: var(--line); overflow: hidden; }
+.card-media { aspect-ratio: 16 / 9; background: var(--line); overflow: hidden; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; }
-.card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card-body { padding: 14px 16px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card-context { margin: 0; font: 500 12px/1.4 var(--mono); color: var(--muted); }
 .card-title { margin: 0; font-size: 18px; }
 .card-summary { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
@@ -275,7 +275,7 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; text-align
   .card-stack.span-t2 .card--row { flex: none; min-height: 110px; }
   /* Beside one card: let the stack set its own height so 3+ compact cards are not squeezed */
   .card-stack.span-t1 { contain: none; }
-  .card-stack.span-t1 .card--row { flex: none; min-height: 110px; }
+  .card-stack.span-t1 .card--row { flex: 1 1 auto; min-height: 110px; }
   .prose .wide { margin-left: 0; margin-right: 0; }
 }
 @media (max-width: 640px) {

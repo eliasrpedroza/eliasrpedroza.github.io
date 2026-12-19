@@ -1,7 +1,6 @@
 ---
 title: Robotic Punch Needle Embroidery
 context: Final Project · Embedded Systems in Robotics, Northwestern
-org: "Northwestern"
 summary: A UR7e arm that does punch needle embroidery on its own. It finds the hoop with AprilTags, feels for the fabric with its force-torque sensor, and stitches a built-in shape, a picture, a mouse sketch, or a Sharpie line it traces with a camera.
 order: 1
 wide: true

@@ -1,9 +1,8 @@
 ---
 title: Tumbling Jack Simulation
 context: Final Project · Lagrangian Dynamics (ME 314), Northwestern
-org: "Northwestern"
 summary: A Python simulation of a jack bouncing around inside a box that is being shaken and spun, built up from the equations of motion.
-order: 8
+order: 10
 thumb: /assets/img/projects/jack/thumb-grid.jpg
 preview: /assets/video/previews/jack.mp4   # plays on the home-page card while hovered
 hero_video: /assets/video/jack/sim.mp4

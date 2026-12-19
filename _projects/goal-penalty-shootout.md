@@ -1,9 +1,8 @@
 ---
 title: "GOAL! Penalty Shootout Arcade Game"
 context: Advanced Mechatronics I (Graduate) · Santa Clara University
-org: "Santa Clara University"
 summary: A coin-operated, two-player electromechanical arcade game that recreates the pressure of a penalty shootout with real-time motion, sound, and lights.
-order: 6
+order: 8
 featured: true
 wide: true
 thumb: /assets/img/projects/goal/final.jpg

@@ -49,12 +49,24 @@
     }
     var conn = navigator.connection;
     if ((conn && conn.saveData) || !('IntersectionObserver' in window)) return;
-    // ratio of each card inside the middle band of the screen; the top two (a tablet row) play
+    // ratio of each card inside the middle band of the screen; one row's worth plays
+    // (as many cards as the grid has columns: 1 on phones, 2 or 3 on tablets)
+    var grid = document.querySelector('.grid');
+    function perRow() {
+      var cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length : 1;
+      return Math.max(1, Math.min(3, cols));
+    }
     var ratio = new Map();
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { ratio.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); });
-      var live = cards.filter(function (c) { return (ratio.get(c) || 0) > 0.35; })
-                      .sort(function (a, b) { return ratio.get(b) - ratio.get(a); }).slice(0, 2);
+      // a grouped stack (e.g. ROS 2 Foundations) counts as one cell: only its most centered card plays
+      var best = new Map();
+      cards.forEach(function (c) {
+        if ((ratio.get(c) || 0) <= 0.35) return;
+        var cell = c.closest('.card-stack--group') || c;
+        if (!best.has(cell) || ratio.get(c) > ratio.get(best.get(cell))) best.set(cell, c);
+      });
+      var live = Array.from(best.values()).sort(function (a, b) { return ratio.get(b) - ratio.get(a); }).slice(0, perRow());
       cards.forEach(function (c) { if (live.indexOf(c) >= 0) { if (!c.classList.contains('is-previewing')) start(c); } else if (c.classList.contains('is-previewing')) stop(c); });
     }, { rootMargin: '-30% 0px -30% 0px', threshold: [0, 0.2, 0.35, 0.5, 0.75, 1] });
     cards.forEach(function (c) { io.observe(c); });

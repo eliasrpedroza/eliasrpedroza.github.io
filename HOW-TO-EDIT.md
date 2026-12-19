@@ -183,8 +183,9 @@ Edit the two `<p class="now-note">` lines in `index.html` (they sit above the pr
 3. Fill in the settings block and replace the placeholder sections.
 4. Set `order:` so it appears where you want, and renumber the other projects if needed.
    - **Small projects:** add `compact: true` to show it as a short landscape card instead (like Swirl Pot, RC Landing Gear, and Wig Wag). Compact cards always sit together at the end of the grid, stacked, and they widen automatically to fill the last row. Remove the line to make it a full card again.
-   - **Card label:** `org:` is the small line above the card title. Keep it to who the project was with (e.g. `org: Northwestern`). The longer `context:` line stays at the top of the project page. Without `org:`, the card shows `context:`.
-   - **Hide from the home page:** add `listed: false` to keep a page live at its URL but leave it off the home page and the PDF. Brick-Catching Robot and Waypoint Tracking use this because the combined ROS 2 Foundations card shows them.
+   - **Card label:** `org:` is the small line above the card title, for who the project was with (e.g. `org: DART Lab, Santa Clara University`). Leave it out when it would only say the school (Northwestern or Santa Clara University), and the card shows no label. The longer `context:` line stays at the top of the project page.
+   - **Hide from the home page:** add `listed: false` to keep a page live at its URL but leave it off the home page and the PDF.
+   - **Group small projects in one cell:** give each the same `group:` name (e.g. `group: ROS 2 Foundations`). They stack as short cards in one grid cell, under that name, at the position of the lowest `order:`. Waypoint Tracking, Brick-Catching Robot, and Flipbot use this.
 5. Commit and push (or upload on the website).
 
 **MSR checklist:** video first, a one-sentence summary, a results box, short hierarchical sections, teammates named, and a repo link if there is one. The repo's README should link back to the page.

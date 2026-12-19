@@ -1,7 +1,6 @@
 ---
 title: Learning to Sort
 context: Final Project · Machine Learning (EE 375/475), Northwestern
-org: "Northwestern"
 summary: A camera, a small robot arm, and a classifier I trained from scratch. A RealSense camera spots 3D-printed parts on a mat, my own softmax regression names each shape, and a PincherX 100 drops it in the right bin. Every model was tested on lighting it never trained on.
 order: 2
 wide: true

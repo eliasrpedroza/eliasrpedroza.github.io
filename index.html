@@ -16,11 +16,23 @@ layout: default
   <p class="now-note"><span class="now-label" title="Fall 2026">F26</span> Robotic Manipulation, Embedded Systems (ROS&nbsp;2), Machine Learning, and Lagrangian Dynamics</p>
 
   {% assign all = site.projects | sort: "order" %}
-  {% assign compact_count = 0 %}{% assign regular_count = 0 %}{% for p in all %}{% if p.listed == false %}{% continue %}{% endif %}{% if p.compact %}{% assign compact_count = compact_count | plus: 1 %}{% else %}{% assign regular_count = regular_count | plus: 1 %}{% endif %}{% endfor %}
+  {% assign compact_count = 0 %}{% assign regular_count = 0 %}{% assign groups_seen = "" %}{% for p in all %}{% if p.listed == false %}{% continue %}{% endif %}{% if p.compact %}{% assign compact_count = compact_count | plus: 1 %}{% elsif p.group %}{% assign gkey = "|" | append: p.group | append: "|" %}{% unless groups_seen contains gkey %}{% assign groups_seen = groups_seen | append: gkey %}{% assign regular_count = regular_count | plus: 1 %}{% endunless %}{% else %}{% assign regular_count = regular_count | plus: 1 %}{% endif %}{% endfor %}
   {% assign span_d = regular_count | modulo: 3 %}{% assign span_d = 3 | minus: span_d %}
   {% assign span_t = regular_count | modulo: 2 %}{% assign span_t = 2 | minus: span_t %}
   <div class="grid">
-    {% for p in all %}{% unless p.compact or p.listed == false %}{% include project-card.html %}{% endunless %}{% endfor %}
+    {% assign groups_shown = "" %}
+    {% comment %} loop variable is "item" (not "p") so `assign p` below can set the card for each include {% endcomment %}
+    {% for item in all %}{% if item.compact or item.listed == false %}{% continue %}{% endif %}
+      {% if item.group %}
+        {% assign gkey = "|" | append: item.group | append: "|" %}{% if groups_shown contains gkey %}{% continue %}{% endif %}
+        {% assign groups_shown = groups_shown | append: gkey %}{% assign group_name = item.group %}{% assign group_org = item.org %}
+        <!-- Projects with the same `group:` share one cell, stacked as short cards under the group name -->
+        <div class="card-stack card-stack--group span-d1 span-t1">
+          <p class="stack-label">{{ group_name }}{% if group_org %} · {{ group_org }}{% endif %}</p>
+          {% for q in all %}{% if q.group == group_name %}{% unless q.listed == false %}{% assign p = q %}{% include project-card.html %}{% endunless %}{% endif %}{% endfor %}
+        </div>
+      {% else %}{% assign p = item %}{% include project-card.html %}{% endif %}
+    {% endfor %}
     {% if compact_count > 0 %}
     <!-- Projects with `compact: true` stack as short landscape cards, widened to fill the last row -->
     <div class="card-stack span-d{{ span_d }} span-t{{ span_t }} stack-n{{ compact_count }}">

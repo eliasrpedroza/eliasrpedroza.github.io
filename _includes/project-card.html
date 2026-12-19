@@ -1,13 +1,13 @@
-<a class="card{% if p.compact %} card--row{% endif %}" href="{{ p.url | relative_url }}">
+<a class="card{% if p.compact or p.group %} card--row{% endif %}" href="{{ p.url | relative_url }}">
   <div class="card-media">
     <img src="{{ p.thumb | relative_url }}" alt="{{ p.title }}" loading="lazy">
     {% if p.preview %}<video class="card-preview" data-src="{{ p.preview | relative_url }}" muted loop playsinline preload="none" aria-hidden="true"></video>{% endif %}
   </div>
   <div class="card-body">
-    <p class="card-context">{{ p.org | default: p.context }}</p>
+    {% if p.org %}{% unless p.group %}<p class="card-context">{{ p.org }}</p>{% endunless %}{% endif %}
     <h3 class="card-title">{{ p.title }}</h3>
     <p class="card-summary">{{ p.summary }}</p>
-    {% if p.tags %}<ul class="tags">{% if p.compact %}{% assign tag_max = 3 %}{% else %}{% assign tag_max = 4 %}{% endif %}{% for t in p.tags limit: tag_max %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
-    {% unless p.compact %}<span class="card-cta" aria-hidden="true">View project <span class="card-arrow">→</span></span>{% endunless %}
+    {% if p.tags %}<ul class="tags">{% if p.compact or p.group %}{% assign tag_max = 3 %}{% else %}{% assign tag_max = 4 %}{% endif %}{% for t in p.tags limit: tag_max %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    {% unless p.compact or p.group %}<span class="card-cta" aria-hidden="true">View project <span class="card-arrow">→</span></span>{% endunless %}
   </div>
 </a>
