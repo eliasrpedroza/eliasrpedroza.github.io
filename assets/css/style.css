@@ -423,18 +423,22 @@ img.demo-media { height: 100%; object-fit: cover; border: 1px solid var(--line);
 ::selection { background: #c3e5f8; color: #12324a; }
 :root[data-theme="dark"] ::selection { background: #2c6a92; color: #f1f8fd; }
 
-/* ---------- Greetings + menu name in Gaegu Bold (hand-printed, SIL OFL, loaded in default.html) ---------- */
-:root { --display: "Gaegu", var(--sans); }
-.intro-name, .about-top h1.greeting, .brand { font-family: var(--display); font-weight: 700; }
-.intro-name, .about-top h1.greeting { letter-spacing: .01em; }
-.brand { text-transform: uppercase; letter-spacing: .1em; }
-.intro-name { font-size: 54px; line-height: 1.05; margin-bottom: 4px; }
-.about-top h1.greeting { font-size: 54px; line-height: 1.05; margin-bottom: 14px; }
-.brand { font-size: 20px; }
+/* ---------- Greetings + menu name: Mali Bold Italic, tuned toward Barro (SIL OFL, loaded in default.html) ---------- */
+/* heavier (hairline stroke, in em so it scales), a little more slant, and narrower letters with more air between them */
+:root { --display: "Mali", var(--sans); }
+.intro-name, .about-top h1.greeting, .brand {
+  font-family: var(--display); font-weight: 700; font-style: italic; text-transform: uppercase;
+  letter-spacing: .04em; -webkit-text-stroke: .035em currentColor;
+  transform: skewX(-5deg) scaleX(.9); transform-origin: left center;
+}
+.intro-name { font-size: 50px; line-height: 1.1; margin-bottom: 6px; }
+.about-top h1.greeting { font-size: 50px; line-height: 1.1; margin-bottom: 14px; }
+.brand { font-size: 21px; }
 @media (max-width: 640px) {
-  .intro-name { font-size: 42px; }
-  .about-top h1.greeting { font-size: 38px; line-height: 76px; }
-  .brand { font-size: 17px; letter-spacing: .06em; }
+  /* scaleX only narrows the letters visually; layout still uses full width, so phone sizes are set to fit */
+  .intro-name { font-size: 32px; }
+  .about-top h1.greeting { font-size: 30px; line-height: 76px; white-space: nowrap; }
+  .brand { font-size: 15px; letter-spacing: 0; }
   .nav { gap: 11px; }
 }
 
