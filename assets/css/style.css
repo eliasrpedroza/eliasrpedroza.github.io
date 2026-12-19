@@ -148,6 +148,8 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
      to borrow, so lay the compact cards side by side instead */
   .card-stack.span-d3 { contain: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card-stack.span-d3 .stack-label { grid-column: 1 / -1; }
+  .card-stack.span-d3.stack-n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-stack.span-d3 { margin-top: 12px; }
   .card-stack.span-d3 .card--row { min-height: 128px; }
 }
 
@@ -271,6 +273,9 @@ figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; text-align
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-stack.span-t2 { grid-column: 1 / -1; contain: none; }
   .card-stack.span-t2 .card--row { flex: none; min-height: 110px; }
+  /* Beside one card: let the stack set its own height so 3+ compact cards are not squeezed */
+  .card-stack.span-t1 { contain: none; }
+  .card-stack.span-t1 .card--row { flex: none; min-height: 110px; }
   .prose .wide { margin-left: 0; margin-right: 0; }
 }
 @media (max-width: 640px) {

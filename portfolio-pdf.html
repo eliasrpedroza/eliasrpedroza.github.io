@@ -31,7 +31,7 @@ intro: "My work sits between hardware and software: designing mechanisms, buildi
 
   <h2 class="pf-label">Selected projects</h2>
 
-  {% for p in all %}{% unless p.compact or p.pdf == false %}
+  {% for p in all %}{% unless p.compact or p.pdf == false or p.listed == false %}
   {% assign results = p.pdf_results | default: p.results %}
   {% assign img = p.pdf_image | default: p.thumb %}
   {% assign when = p.timeline | split: " (" | first %}

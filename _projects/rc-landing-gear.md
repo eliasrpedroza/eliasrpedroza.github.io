@@ -1,8 +1,9 @@
 ---
 title: RC Aircraft Landing Gear
 context: Mechanical design course · Santa Clara University
+org: "Santa Clara University"
 summary: A retractable main landing gear for a Bobcat-52 RC aircraft, designed in SOLIDWORKS and checked with torque calculations and FEA.
-order: 13
+order: 12
 compact: true   # small landscape card, stacked with the other compact ones on the home page
 thumb: /assets/img/projects/rc/thumb.jpg
 hero_side: true

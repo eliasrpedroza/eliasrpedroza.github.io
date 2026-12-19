@@ -1,8 +1,9 @@
 ---
 title: Swirl Pot Selection
 context: Bronco Racing · Formula SAE Electric
+org: "Bronco Racing, Formula SAE Electric"
 summary: CFD-based selection of a swirl pot for coolant deaeration in an electric FSAE car's cooling loop.
-order: 12
+order: 11
 compact: true   # small landscape card, stacked with the other compact ones on the home page
 thumb: /assets/img/projects/swirl/thumb.jpg
 hero_side: true

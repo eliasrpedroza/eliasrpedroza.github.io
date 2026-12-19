@@ -1,8 +1,9 @@
 ---
 title: Wig Wag Motor
 context: Machine Shop
+org: "Machine Shop"
 summary: An air-powered oscillating engine machined and assembled from engineering drawings.
-order: 14
+order: 13
 compact: true   # small landscape card, stacked with the other compact ones on the home page
 thumb: /assets/img/projects/wigwag/motor.jpg
 preview: /assets/video/previews/wigwag.mp4   # plays on the home-page card while hovered

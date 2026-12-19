@@ -183,6 +183,8 @@ Edit the two `<p class="now-note">` lines in `index.html` (they sit above the pr
 3. Fill in the settings block and replace the placeholder sections.
 4. Set `order:` so it appears where you want, and renumber the other projects if needed.
    - **Small projects:** add `compact: true` to show it as a short landscape card instead (like Swirl Pot, RC Landing Gear, and Wig Wag). Compact cards always sit together at the end of the grid, stacked, and they widen automatically to fill the last row. Remove the line to make it a full card again.
+   - **Card label:** `org:` is the small line above the card title. Keep it to who the project was with (e.g. `org: Northwestern`). The longer `context:` line stays at the top of the project page. Without `org:`, the card shows `context:`.
+   - **Hide from the home page:** add `listed: false` to keep a page live at its URL but leave it off the home page and the PDF. Brick-Catching Robot and Waypoint Tracking use this because the combined ROS 2 Foundations card shows them.
 5. Commit and push (or upload on the website).
 
 **MSR checklist:** video first, a one-sentence summary, a results box, short hierarchical sections, teammates named, and a repo link if there is one. The repo's README should link back to the page.
@@ -195,7 +197,7 @@ For applications that want a PDF instead of a link. It's built from the same pro
 **To export a fresh copy:** open `eliasrpedroza.github.io/portfolio-pdf/` in **Chrome**, press **Ctrl/Cmd + P**, choose **Save as PDF**, and under More settings set Margins to **Default** and turn **Background graphics** on. Name it `Elias_Pedroza_Portfolio.pdf`.
 
 What ends up in it:
-- **Selected projects:** every project in `order:` order, with its card image, summary, role, team, first 4 results, and first 5 tags.
+- **Selected projects:** every project in `order:` order (except `listed: false`), with its card image, summary, role, team, first 4 results, and first 5 tags.
 - **Other projects:** the ones marked `compact: true`, as small cards at the end.
 
 Optional settings for a project's front matter:
