@@ -2,7 +2,7 @@
 title: "GOAL! Penalty Shootout Arcade Game"
 context: Advanced Mechatronics I (Graduate) · Santa Clara University
 summary: A coin-operated, two-player electromechanical arcade game that recreates the pressure of a penalty shootout with real-time motion, sound, and lights.
-order: 8
+order: 5
 featured: true
 wide: true
 thumb: /assets/img/projects/goal/final.jpg
@@ -15,7 +15,7 @@ timeline: Fall 2025 (graduate course project)
 team: ["Ysidro Magaña"]
 team_links:
   "Ysidro Magaña": https://www.linkedin.com/in/ysidro-magana/
-tags: [C++, Arduino Mega, Servos, Laser cutting, SOLIDWORKS, 3D printing]
+tags: [Arduino, Hardware I/O integration, Servos, Laser cutting, SOLIDWORKS, 3D printing]
 results:
   - "**Ran for 6 hours straight** at a public demo"
   - "**Fully autonomous gameplay:** 10 rounds, sudden death, automatic reset"

@@ -2,7 +2,7 @@
 title: Brick-Catching Robot
 context: Course project · Embedded Systems in Robotics, Northwestern
 summary: A simulated robot in ROS 2 that decides if it can reach a falling brick in time, catches it, and tips it off. The physics, control, and decision-making run as separate nodes.
-order: 6
+order: 7
 group: ROS 2 Foundations   # small card in the "ROS 2 Foundations" stack on the home page
 thumb: /assets/img/projects/brickbot/cover.png
 preview: /assets/video/previews/brickbot-drops.mp4   # plays on the home-page card while hovered

@@ -3,7 +3,7 @@ title: Flipping Differential Drive Robot
 context: Course project · Embedded Systems in Robotics, Northwestern
 group: ROS 2 Foundations   # small card in the "ROS 2 Foundations" stack on the home page
 summary: A two-wheeled robot in Gazebo that never turns. It drives back and forth along a line by braking hard enough to flip end over end.
-order: 7
+order: 8
 pdf: false
 thumb: /assets/img/projects/flip/thumb-gazebo-v3.jpg
 preview: /assets/video/previews/flip-gazebo.mp4   # plays on the home-page card while hovered
